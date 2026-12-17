@@ -1,0 +1,6 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ lean lean/Bridge.lean
+'Triangle.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 wall_s=15.515 user_s=11.227 sys_s=2.006 peak_rss_KiB=2377720

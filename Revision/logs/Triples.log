@@ -1,0 +1,6 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ lean lean/Triples.lean
+'Triples.finite' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'Triples.counts' does not depend on any axioms
+exit=0 wall_s=0.732 user_s=0.665 sys_s=0.174 peak_rss_KiB=586944

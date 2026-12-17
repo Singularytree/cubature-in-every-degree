@@ -1,0 +1,2 @@
+PASS rejected Finite certificate.json finiteMatrix
+PASS rejected Rank31 centers.txt Rank31.finite

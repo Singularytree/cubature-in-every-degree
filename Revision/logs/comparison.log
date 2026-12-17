@@ -1,0 +1,16 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ python -B Revision/compare_atlas.py
+575f8d minimum barycentric coordinate 0 boundary indices [15]
+78c776 minimum barycentric coordinate 30910425140991/50000000000000000 boundary indices []
+eb19af minimum barycentric coordinate 30910425140991/50000000000000000 boundary indices []
+early mass 500000000000001/1000000000000000
+max normalized moment residual ceiling in units of 10^-21 2482215
+1-based witness index 1 minimum distance over sites and all six images 56712733405793/1500000000000000
+floor and ceiling in units of 10^-8 3780848 3780849
+C3 mass 49999999999999910403/100000000000000000000
+max normalized moment residual ceiling in units of 10^-21 311924
+1-based witness index 14 minimum distance over sites and all six images 25798858613585932870198945797947308149812311762293380065744011078438866305018288643/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+floor and ceiling in units of 10^-8 2579885 2579886
+PASS exact normalized residual checks and distinct stored node configurations.
+exit=0 wall_s=0.465 user_s=0.439 sys_s=0.027 peak_rss_KiB=11392

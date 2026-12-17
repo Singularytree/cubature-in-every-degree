@@ -1,0 +1,7 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ lean lean/Generic.lean
+'NodeBounds.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NodeBounds.regular30' depends on axioms: [propext, Quot.sound]
+'NodeBounds.cyclic30' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 wall_s=2.538 user_s=2.107 sys_s=0.641 peak_rss_KiB=1531672

@@ -1,0 +1,7 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ lean lean/Finite.lean
+'Exact166.rejectMalformed' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Exact166.finite' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Exact166.finiteMatrix' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+exit=0 wall_s=204.551 user_s=203.151 sys_s=1.052 peak_rss_KiB=674860

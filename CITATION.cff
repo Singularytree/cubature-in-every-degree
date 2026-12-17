@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the research software and identify the preprint and version used."
+type: software
+authors:
+  - name: "Singularitree"
+title: "One measure with optimal positive cubature in every degree"
+version: "1.0.0"
+repository-code: "https://github.com/Singularytree/cubature-in-every-degree"
+keywords:
+  - cubature
+  - moment problem
+  - numerical integration
+  - positive quadrature
+  - Lean 4

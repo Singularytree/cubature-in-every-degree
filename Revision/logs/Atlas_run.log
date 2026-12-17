@@ -1,0 +1,6 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ python -I -B tools/verify_rigorous.py --strict 78c776-rule.json --report ../logs/Atlas_result.json
+CA-T2-30-166-PI-MPC                ok  ok   residual <= 9.8e-15  sym3 exact rule within 1.4e-12, proven PI  (8.9s)
+checked 1 rules: stored numbers 1 ok, 0 bad; existence proven 1, not proven 0
+exit=0 wall_s=9.480 user_s=9.042 sys_s=0.437 peak_rss_KiB=62988

@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{143355}
+\definecolor{teal}{HTML}{007970}
+\definecolor{rust}{HTML}{BA4824}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Singularitree \quad / \quad Numerical analysis}
+\fancyhead[R]{\small\sffamily\color{teal}Cubature \quad 166}
+\fancyfoot[L]{\small\sffamily Research preprint v1.0.0 \quad 17 December 2026}
+\fancyfoot[R]{\small\sffamily \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{\par{\Large\sffamily\bfseries\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\sh}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}}
+\newcommand{\nm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rr}{10^{-45}}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\ts}{\textstyle}
+\linespread{1.075}\raggedbottom
+\pdfinfo{/Author (Singularitree) /Title (Certified triangle cubature and optimal rules for measures with fixed moments) /Subject (Research preprint v1.0.0, 17 December 2026)}
+\begin{document}
+{\sffamily\bfseries\color{navy}\fontsize{20.74}{25}\selectfont
+Certified triangle cubature and optimal\\rules for measures with fixed moments\par}
+{\sffamily\large Singularitree}\par
+\textbf{Abstract.} Cubature Atlas [7] previously reported a cyclic 166-node rule of degree 30. We certify a different positive interior rule, including local uniqueness with the centroid fixed and full differential rank. For uniform area the absolute minimum remains between 136 and 166. For a specified nonuniform polynomial weight we prove that 166 is necessary and sufficient. We also prove recurrence and oscillation results for other measures with prescribed initial moments.
+\sh{Theorem 1 \quad Degree 30 on the uniform triangle}
+Write $(x,y,z)$ for barycentric coordinates, $z=1-x-y$, and let $\lambda$ be area divided by total area. The data in \texttt{centers.txt} specify triples $(x,y,w)$ as integers divided by $D=3\cdot10^{84}$. Fix the first node at the centroid. In the closed box of radius $\rr$ in all 496 other scalar parameters, there is exactly one labelled solution of
+\[
+ \sum_{\ell=1}^{166} w_\ell f(x_\ell,y_\ell)=\int f\,d\lambda
+ \quad\text{for all }f\in\R[x,y]_{\le30}.
+\]
+It is unique even at radius $10^{-42}$ with that pinning. Every weight and barycentric coordinate exceeds $10^{-4}$. It has the centroid and 55 cyclic triples, fails reflection symmetry, and fails on $x^{31}$. Its full moment differential is onto.
+\par\medskip
+\begin{minipage}[c]{0.50\linewidth}
+\centering\input{nodes.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+{\sffamily\bfseries\color{navy}The certified configuration}\par
+The {\color{rust}centroid} is fixed. One {\color{teal}three-point orbit} illustrates cycling the barycentric coordinates. Marker size has no weight interpretation. The plot is illustrative only.\par
+On an arbitrary nondegenerate triangle, map each node affinely using its barycentric triple. For unnormalized integration multiply each weight by the triangle's area.
+\end{minipage}
+\sh{Earlier rules and scope}
+The fully symmetric rule [1] uses 169 nodes. Earlier tables [2] list 168. Kubitz's Cubature Atlas [7] records 166 on 7 November 2026 and a cyclic replacement with an interval proof on 19 November (Central European time). We claim no new count. Our center 14 (one-based), under every barycentric permutation, has planar maximum-norm distance greater than $0.025$ from every stored site of that cyclic rule. The exact comparison is in \texttt{Revision/compare\_atlas.py}.
+\newpage
+\hd{1 \quad A square system for the unrestricted problem}
+For $i+j+k=30$ with nonnegative exponents take the Bernstein polynomial
+$B_{ijk}=C x^iy^jz^k$, where $C=30!/(i!j!k!)$. There are $\binom{32}2=496$ triples. Their restrictions span the ordinary polynomials of degree at most 30 by homogenizing with $x+y+z=1$. The dimension is also 496, so this is a basis. For all nonnegative exponents
+\[
+ I(x^iy^jz^k)=2\,\frac{i!j!k!}{(i+j+k+2)!}.
+\]
+Indeed the standard triangle has normalized density two. Put $y=(1-x)t$ for $0\le x<1$ and integrate first in $t$, then in $x$. The two beta integrals follow from $\int_0^1 t^a(1-t)^b\,dt=a!b!/(a+b+1)!$ by integration by parts. The omitted vertex has zero area. Thus $I(B_{ijk})=1/496$.
+\sh{The primary certificate}
+Order rows by increasing $i$ and then $j$. List coordinates as $x,y,w$ in file order, removing just the first $x,y$. Put $F=Q(B)-I(B)$, $J=DF$, $c$ the rational center, $S=10^{40}$, and $K=\lfloor S J(c)\rfloor/S$ entrywise. Let $A$ be the integer matrix in \texttt{certificate.json} divided by $S$. Use the maximum vector norm and induced maximum absolute row sum norm. The exact integer replay in \texttt{check.py} verifies
+\[
+ \nm{F(c)}<10^{-66},\quad \nm A<10^{16},\quad
+ \nm{I_{496}-AK}<10^{-10},\quad \nm{J(c)-K}\le496/S .
+\]
+For clarity, if $X,Y,Z,W$ are the scaled integers of one node, $Z=D-X-Y$, $V=X^iY^jZ^k$, its quadrature numerator is $CWV$ over $D^{31}$. The three derivative numerators over $D^{30}$ are
+\[
+ CW(iV/X-kV/Z),\qquad CW(jV/Y-kV/Z),\qquad CV .
+\]
+Each division with positive exponent is exact. Zero exponents produce a zero term even where the code floors the quotient before multiplying by zero. The first two columns are omitted only at the centroid. Floor error is less than $1/S$ per entry. The maximum row sum of $S^2 I-(SA)(SK)$ equals
+\[
+ \texttt{1452000674185776179105933947893916716737403417483604483316759}.
+\]
+This test makes the inverse generation algorithm irrelevant to correctness.
+\sh{Geometry}
+At $c$, the floors of $10^{10}$ times the minimum coordinate, minimum weight and minimum pairwise barycentric maximum-norm separation are $9907334$, $2302048$ and $177753087$. Weights are below $1/2$. Moving the free variables by at most $r$ moves the three barycentric coordinates by at most $2r$, weights by $r$ and pairwise distances by $4r$. The stated margins hold even for $r=10^{-42}$, with every factor bounded by one.
+\newpage
+\hd{2 \quad Existence, rank and the two minimum questions}
+Each quadrature term is a product of 31 affine factors times $C\le3^{30}$. On unit maximum-norm directions, factor derivatives are at most two. The second directional derivative on two such directions has at most $31\cdot30$ ordered terms per node. Integration on segments gives
+\[
+ \nm{J(u)-J(c)}\le 166\cdot3^{30}\cdot31\cdot30\cdot4\,\nm{u-c}
+ <10^{22}\nm{u-c}\quad (u\ne c).
+\]
+For $\rr\le r\le 10^{-42}$ the map $G(u)=u-AF(u)$ has center displacement below $10^{-50}<r/4$. On the closed box its derivative satisfies
+\[
+ \nm{DG(u)}\le10^{-10}+10^{16}\left(496/10^{40}+10^{22}r\right)<1/4 .
+\]
+The mean value bound on segments makes $G$ a contraction mapping the box into itself. The box is complete and nonempty. Banach's fixed-point theorem gives a unique fixed point. The kernel of $AJ(u)$ is zero since every kernel vector would have norm at most a quarter of its own norm. Both square factors are invertible. Thus fixed points equal roots, with nonsingular Jacobian. Inclusion of boxes identifies the two solutions at the extreme radii.
+\par
+Apply the cyclic transformation $(x,y,z)\mapsto(y,z,x)$ to the nodes and reverse the induced permutation of labels. It preserves the rule equations and the center, keeps the centroid fixed and maps the smaller solution into the larger box. Uniqueness forces cyclic symmetry. The reflected second node $(y_2,x_2)$ at the center differs from every listed pair by more than $10^{-3}$ in maximum norm, so its reflection stays absent. The floor of $10^{30}(Q_c-I)(x^{31})$ is $67321156067$. Displacement changes this moment by at most $166\cdot63\rr$ by the product rule. This proves Theorem 1.
+\sh{Corollary 1 \quad Covering a neighborhood of targets}
+The smallest count sufficient for every target in some neighborhood of area is 166. This does not determine the minimum at area itself. In fact changing the 496 target entries by at most $10^{-60}$ adds at most $10^{-44}$ to the center displacement. With radius $10^{-42}$ the proof still applies. For probability targets take the relative neighborhood in the hyperplane of total mass one.
+\par
+Conversely $N$ freely positioned and weighted nodes give a polynomial map from $\R^{3N}$ to $\R^{496}$. For $N\le165$ the source dimension is at most 495. Its image has measure zero, since on each bounded cube the map is Lipschitz and covering by cubes of side $\delta$ bounds image volume by $O(\delta^{496-3N})$. Countably many cubes suffice. For unit mass eliminate one weight and one target coordinate. The strict dimension deficit persists. This excludes even signed rules from covering any open set. Almost every target sufficiently near area therefore needs exactly 166 nodes.
+\par
+For area itself, fewer than $\dim\R[x,y]_{\le15}=136$ nodes would annihilate some nonzero degree-at-most-15 polynomial by linear algebra. Its square has positive area integral, a contradiction. This proves $136\le N_{30}(\lambda)\le166$. Rank deficiency alone cannot exclude any remaining count.
+\newpage
+\hd{3 \quad An independent cyclic proof of existence}
+For this proof, use only a centroid weight and 55 triples $(w,x,y)$, with $w$ the weight at each of the three rotations. Put
+\[
+ p=xy+yz+zx,\qquad q=xyz,\qquad V=(x-y)(y-z)(z-x).
+\]
+Averaging a polynomial over the cyclic group preserves both functionals. Every cyclic invariant $f$ splits under one transposition $\tau$ into $(f+\tau f)/2$ and $(f-\tau f)/2$. The first is symmetric. The second changes sign under all transpositions, so vanishes on each equality plane and is divisible by the product of their three distinct linear factors. Its quotient by $V$ is symmetric. This argument applies to the averaged three-variable polynomial before restriction.
+\par
+The elementary symmetric polynomials generate the symmetric part with weighted degree preserved. Indeed, eliminate the leading lexicographic monomial of each homogeneous part, $x^ay^bz^c$ with $a\ge b\ge c$, using the matching multiple of $(x+y+z)^{a-b}p^{b-c}q^c$. This decreases the leading term in a finite basis. Restricting to $x+y+z=1$ gives the tests below.
+\[
+ V^e p^i q^j,\qquad e=0,1,\quad i,j\ge0,\quad 3e+2i+3j\le30 .
+\]
+The two counts are 91 and 75 by summing $\lfloor(30-3e-3j)/2\rfloor+1$ over the admissible $j$. Odd tests have zero integral. For $e=0$ the multinomial expansion gives
+\[
+ I(p^i q^j)=\frac{2}{(2i+3j+2)!}
+ \sum_{a+b+c=i}\frac{i!}{a!b!c!}
+ (i+j-a)!(i+j-b)!(i+j-c)! .
+\]
+Here $a,b,c$ count terms omitting each coordinate in turn.
+\sh{Opposite-face verification}
+Let $H$ be the residual in order $e,j,i$, each increasing. The separate checker \texttt{audit.py} differentiates by the product rule using integer triples of value and two partials. It checks interiority, separation and symmetry again. Write $P=10^{62}$, $B=\texttt{second.json}/P$, $L=\lfloor P DH(c)\rfloor/P$, $b=\nm{H(c)}$ and $r=\rr$ in this reduced chart. A term expands into at most $8\cdot3^{15}$ products of at most 31 factors. The same second derivative estimate, with Taylor's factor $1/2$, gives a remainder below $10^{15}r^2$ per row, since $166\cdot8\cdot3^{15}\cdot31\cdot30\cdot 2<10^{15}$.
+\par
+For absolute row sums $e_h$ of $I-BL$ and $m_h$ of $B$, the checker verifies for $\nm v\le r$
+\[
+ |(BH(c+v))_h-v_h|\le e_h r + m_h(b+166r/P+10^{15}r^2)
+ \le 1726\cdot10^{-9}r<r/2 .
+\]
+Thus $BH$ has opposite strict signs on opposite faces. By Poincar\'e--Miranda there is a zero. Explicitly, clip $v-BH(c+v)$ coordinatewise to the cube. Brouwer's theorem applies to this continuous self-map of a compact convex cube. A fixed point cannot lie on a face by the strict signs, so $BH=0$. Since $\max e_h<1$, $B$ is invertible. The expanded solution is within $2r$ of the primary center and hence agrees with Theorem 1.
+\newpage
+\hd{4 \quad Optimal rules recurring for one fixed measure}
+Let $K$ be a compact convex body with nonempty interior in $\R^n$, $n\ge2$. For a probability $\mu$ on $K$, let $N_d(\mu)$ be the minimum number of nodes of a positive formula on $K$ for degrees through $d$. Boundary nodes are allowed in this definition. Set
+\[
+ m_d=\binom{n+d}{n},\qquad k_d=\left\lceil\frac{m_d}{n+1}\right\rceil,\qquad
+ C_d=\max_{\mu} N_d(\mu),\qquad L_K=\limsup_{d\to\infty} C_d/m_d .
+\]
+Write $v_d(x)$ for the vector of all monomials through degree $d$, constant first, and $M_d(\mu)=\int v_d\,d\mu$. The moment body $B_d$ is the convex hull of $v_d(K)$, compact by finite-dimensional Carath\'eodory. It has dimension $m_d-1$ since a polynomial vanishing on an open set is zero. Integration lies in this hull by separation. Thus $N_d\le m_d$ and $C_d$ exists. Interior of $B_d$ always means relative interior.
+\sh{Theorem 2 \quad Recurrence with prescribed moments}
+Fix $r\ge0$ and $a\in\operatorname{relint}B_r$. Give $X=\{\mu:M_r(\mu)=a\}$ the weak topology. For a residual set of $\mu$ in $X$, all the following hold simultaneously.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item $\mu$ is atomless with full support. For every $d>r$, even a signed rule with nodes anywhere in $\R^n$ needs at least $k_d$ nodes.
+\item Infinitely often $N_d(\mu)=k_d$, attained by a positive rule with distinct interior nodes and surjective moment differential. This recurrence can be required along any countable list of preassigned infinite sets of degrees.
+\item The subsequential limits of $N_d(\mu)/m_d$ form exactly $[1/(n+1),L_K]$. The same holds if only interior nodes are allowed. For $n=2$ one has $L_K\ge5/9$.
+\end{enumerate}
+Residual means containing a countable intersection of dense open sets. By weak compactness and metrizability of probabilities on a compact metric space, $X$ is nonempty compact metrizable, hence a Baire space. This is a category statement, with no distribution on measures presumed.
+\sh{Application to the triangle}
+Choose $n=2$, $r=30$ and $a=M_{30}(\lambda)$. This is interior since a supporting polynomial, nonnegative on $K$ and of zero area average, would vanish everywhere. Within these constraints, a generic single measure has the absolute minimum $\lceil(d+1)(d+2)/6\rceil$ infinitely often, even if signed competitors are allowed. The same measure also has much larger normalized minima on another subsequence. It agrees with area on every polynomial tested by the 166-node formula. Equality of finitely many moments cannot identify its later node counts with those of area.
+\newpage
+\hd{5 \quad Proof of recurrence at the lower endpoint}
+\sh{Approximation while preserving the initial moments}
+There is a finite positive representation of $a$ by interior points whose evaluation vectors span $\R^{m_r}$. For $r>0$ take a small simplex about $a$ in $B_r$, with $a$ strictly inside. Represent its vertices by finite convex combinations. Move their nodes into $\operatorname{int}K$ by small amounts, preserving strict containment, and take the resulting positive combination for $a$. The union spans by affine independence. For $r=0$ use one interior point. Mixing a small amount of this representation with a finite formula matching an arbitrary $\mu\in X$ on $v_r$ and any finite list of continuous test functions gives a weak approximation in $X$. Such a finite formula exists by the same compact convex hull argument. Merge coincidences. Move any boundary points into the interior and correct the weights on $m_r$ independent columns by solving their square linear system. The correction tends to zero, preserving positivity. Thus finite interior approximants with a spanning subset are dense.
+\par
+Smoothing each atom on a small interior ball and correcting weights in the same way gives atomless approximants. The sets where some atom has mass at least $1/j$ are closed. Indeed, pass to a convergent subsequence of atom locations, apply the weak closed-set upper bound on every closed ball about the limit, then shrink the radius. Thus atomlessness is residual. For full support, mix a small positive amount of normalized volume with the finite approximant and correct the spanning weights, preserving mass as well. Positive mass on each nonempty member of a countable relative open basis is open by the weak open-set lower bound and dense by this mixing. Full support is therefore residual.
+\sh{Excluding small signed rules}
+Fix $d>r$ and $1\le t<k_d$. For any positive integer $H$, the set of members of $X$ admitting a signed $t$-site rule through $d$ with all weights and coordinates in $[-H,H]$ is closed. Indeed the moment image of this compact parameter box is compact, and $M_d$ is continuous.
+\par
+We show it has empty interior. In a nonempty relatively open subset $O$ of $X$ pick a full-support measure $\mu$. Its degree-$d$ vector is interior in $B_d$ by the supporting-polynomial argument. For a sufficiently small fixed $\epsilon>0$, all mixtures $(1-\epsilon)\mu+\epsilon\nu$ with $\nu\in X$ belong to $O$. This follows by taking a basic weak neighborhood given by finitely many bounded continuous tests. Their moment vectors fill a relative open piece of the slice fixing $a$, since $M_d(X)$ contains a ball about $M_d(\mu)$ in that slice.
+\par
+Freeze all moments below degree $d$ at $M_{d-1}(\mu)$. The entries of degree $d$ can still range over a ball. Lemma 3 in Section 8, proved independently of this theorem, puts all vectors admitting fewer than $k_d$ sites in a null set of this ball. Thus $O$ is not contained in the closed set above. Taking the countable union over $H,d,t$ proves part 1. The case $k_d=1$ follows from unit mass alone.
+\newpage
+\hd{6 \quad Attainment and the upper endpoint}
+\sh{Filling a neighborhood of targets with the optimal count}
+Let $U_d\subset X$ consist of measures admitting a $k_d$-node positive interior formula with distinct points and surjective differential of the map
+\[
+ ((w_i,x_i))\ \longmapsto\ \sum_{i=1}^{k_d}w_i v_d(x_i).
+\]
+Here weights vary without a normalization constraint before restriction to the target. An invertible maximal minor and the inverse function theorem make $U_d$ relatively open. For every nonempty open subset of $X$ and every sufficiently large $d$, it intersects $U_d$. To prove this, choose a finite interior approximant as on page 6, and split weights until there are $k_d$ labelled points, initially permitting coincidences. Retain one independent subset with positive weights. Small point perturbations allow the chosen $m_r$ weights to restore $a$ and preserve membership in the open subset.
+\par
+Use the Alexander--Hirschowitz double-point theorem [4] in characteristic zero. For $d\ge5$, generic $k_d$ affine points impose $\min(m_d,(n+1)k_d)=m_d$ independent value and first-derivative conditions on polynomials through $d$. Homogenization identifies these conditions with double points in the projective affine chart. There are no exceptional cases in this degree range. The full-rank locus is dense among real configurations since some maximal minor is a nonzero real polynomial. Point perturbations as small as needed therefore suffice and may avoid coincidences. The differential consists of these columns with derivative columns multiplied by positive weights, preserving rank.
+\par
+Along any preassigned infinite set of degrees every tail union of these open events is dense. Intersect the tail unions, also over the chosen countable list. The Baire theorem and part 1 give part 2. At large such degrees the attained rule cannot also be exact at $d+1$ because $k_{d+1}>k_d$.
+\sh{Transferring a worst case into an arbitrary open set}
+Fix a finite approximant $\sigma$ in that open set with distinct sites $s_1,\ldots,s_b$ and a spanning subset. Put $g(x)=\prod_i\|x-s_i\|_2^2$. For any $t$, choose a finite probability $\nu$ requiring $C_t$ nodes, avoiding all $s_i$. Indeed, representability with at most $C_t-1$ nodes is closed by compactness of the node and probability parameters, so tiny perturbations of a worst finite formula suffice. For $C_t=1$ the smaller set is empty.
+\par
+Add $\epsilon\,g^{-1}\nu$ to $\sigma$ and correct its spanning weights to restore $a$. The added measure is finite, and sufficiently small $\epsilon>0$ preserves positivity and membership in the open set. Call the result $\eta$. Then $g\eta=\epsilon\nu$. Multiplying any positive degree-$(t+2b)$ rule for $\eta$ by $g/\epsilon$ at its nodes, discarding zero terms, gives a degree-$t$ rule for $\nu$. Thus $N_{t+2b}(\eta)\ge C_t$. This strict exclusion of smaller counts persists on a relatively open neighborhood by compactness.
+\newpage
+\hd{7 \quad Oscillation and an explicit gap}
+Take $t$ along a subsequence realizing the defining limsup. Since $b$ is fixed for the chosen open set, $m_t/m_{t+2b}\to1$. For every $j$ and every degree threshold the union of events $N_d/m_d>L_K-1/j$ beyond that threshold is open and dense. Baire yields limsup $L_K$, with the reverse inequality immediate. Parts 1 and 2 give liminf $1/(n+1)$.
+\par
+For an interior moment vector the minimum with interior nodes is at most $C_d$. To see this, contract $K$ slightly about an interior point. Apply the inverse affine map to the target moments by polynomial substitution. The perturbed vector still belongs to $B_d$ by interiority. Represent it by at most $C_d$ nodes, then contract them forward. All are interior and give the original moments. Full support ensures interiority at every degree. Thus both versions have the same endpoints. Both counts are nondecreasing. Their normalized values drop in one step by at most $1-m_d/m_{d+1}\to0$. Downward crossings therefore realize every intermediate value as a subsequential limit.
+\sh{Why the interval is nontrivial}
+A cube in $\operatorname{int}K$ contains a Cartesian grid of $h$ distinct sites per axis. The sum of squares of the $n$ univariate grid polynomials, each of degree $h$, vanishes exactly there. Any positive rule through $2h$ for a grid probability must use grid points. The rank on the grid is the number of monomials of degree at most $2h$ with exponents below $h$, by univariate reduction and tensor interpolation. Inclusion-exclusion gives $m_{2h}-n m_h+\binom n2$. Choose weights outside the finitely many proper spans of fewer columns, possible because the whole convex hull has that rank minus one as affine dimension. Consequently $L_K\ge1-n/2^n>1/(n+1)$ for $n\ge2$. The grid method is classical [5].
+\sh{A stronger planar bound}
+Use the Robinson sextic $R=\sum_{\rm cyc}a(a-b)(a-c)$, where $a,b,c$ are the squares of three homogeneous coordinates. For $a\ge b\ge c$ this is $(a-b)^2(a+b-c)+c(a-c)(b-c)$. By symmetry it is nonnegative, with ten projective zeros, the sign patterns of $(1,1,1)$ and permutations of $(1,1,0)$ modulo overall sign. Cubics interpolate these sites. Vanishing on the six two-coordinate sites forces a cubic to be a combination of $xyz$ and $x(x^2-y^2-z^2)$ and its cyclic variants. The four remaining sign patterns give four independent sign columns, so all coefficients vanish.
+\par
+Choose a projective chart avoiding the ten sites at infinity, then translate and scale their affine images inside $(-1,1)^2$. Substitute $T_h(u),T_h(v)$ into the resulting nonnegative affine polynomial, with $T_h(\cos t)=\cos(ht)$. Each site has $h^2$ real preimages, all interior, by monotonicity on the $h$ arcs and the degree bound. The square can be placed in $\operatorname{int}K$ by affine substitution. A cubic site selector composed with $T_h$, times two univariate Lagrange selectors on that site's fibers, has degree at most $5h-2$. Hence all $10h^2$ zeros are forced for positive mass at each through degree $6h$. For $6h\le d<6(h+1)$, monotonicity gives $C_d/m_d\ge10h^2/m_{6(h+1)}$. Thus even $\liminf C_d/m_d\ge5/9$. We make no priority claim for this bound.
+\newpage
+\hd{8 \quad A lower bound with all lower moments frozen}
+\sh{Lemma 3 \quad Dependence in the highest degree}
+Fix $d\ge1$ and arbitrary real moments $s_\alpha$ for $|\alpha|<d$. Set $F=\mathbb Q(s_\alpha:|\alpha|<d)$. If a degree-$d$ extension admits $t<k_d$ real nodes with arbitrary real weights, its entries of degree exactly $d$ are algebraically dependent over $F$.
+\par
+Indeed, the value and first-partial conditions at these nodes have at most $(n+1)t<m_d$ rows. A nonzero polynomial in their kernel may be multiplied by a monomial to have degree exactly $d$ while retaining all those zeros and zero gradients. Write it as $p=\sum c_\alpha x^\alpha$. Choose $\beta$ of degree $d$ with $c_\beta\ne0$.
+\par
+Suppose the top entries are independent. They belong to the field $E$ generated over $F$ by all weights and node coordinates. Extend them to a transcendence basis by successively adjoining independent generators. The remaining extension is finite algebraic. On the rational function field in this basis take partial differentiation in $s_\beta$, fixing $F$ and the other basis elements. This derivation extends to $E$. In detail, for each successive algebraic generator $u$ with minimal polynomial $P$, prescribe
+$Du=-(DP)(u)/P'(u)$, with $DP$ acting on coefficients. The denominator is nonzero by irreducibility in characteristic zero. The product rule on polynomials evaluated at $u$ then kills $P$ and all its multiples, so descends to the quotient field of this simple extension. Iterate over the generators.
+\par
+Differentiate each identity $s_\alpha=\sum_l w_l x_l^\alpha$ separately. Only afterwards multiply by $c_\alpha$ and sum, as real scalars. This yields
+\[
+ 0\ne c_\beta=\sum_l\big((Dw_l)p(x_l)+w_l\nabla p(x_l)\cdot Dx_l\big)=0 .
+\]
+This proves the lemma, including coincident sites and vanishing weights. The field $F$ is countable. The possible top vectors thus lie in a countable union of proper polynomial zero sets, each closed, nowhere dense and null by induction on variables using univariate roots and Fubini.
+\sh{Consequences at degree 30}
+Freeze all uniform moments through 29. Almost every sufficiently small perturbation of just the 31 top entries has absolute minimum 166 by the lemma and Corollary 1. In fact 166 is the minimum sufficient on a neighborhood even in this thinner slice. The same proof works with only one layer of freedom in the general lower bound of Theorem 2 for $d>r$. Inside an open set use the mixture argument of Section 5, freeze all entries below $d$ at an interior vector in the resulting open piece, and vary the top entries. Bounded representable sets are still closed.
+\par
+The rational uniform target is exceptional for this test. Any hypothetical smaller area rule would yield the double-zero polynomial above. It must also have zero integral. For an affine vector field $W$, exactness gives $\int_T \operatorname{div}(pW)=0$, since the integrand has degree at most 30 and vanishes at every node. The planar divergence theorem on the triangle therefore forces $p$ orthogonal to linears on each edge. Indeed the six affine normal trace coefficients can be prescribed independently. A field in the kernel is tangent to both incident edges at each vertex, hence zero there and identically zero by affinity. These conditions alone give no contradiction.
+\newpage
+\hd{9 \quad An explicit weight with absolute minimum 166}
+We now specify a different integration problem on the standard triangle. For $l\ge1$ let
+\[
+ \tau_l=\exp(2^{1/2^l}).
+\]
+Every finite prefix is algebraically independent over $\mathbb Q$. For length $h$, the exponents are distinct powers of $2^{1/2^h}$ with integer powers strictly below $2^h$. This algebraic number has degree $2^h$ by Eisenstein's criterion at two applied to $X^{2^h}-2$. The exponents are therefore rationally linearly independent. The Lindemann--Weierstrass theorem [6] gives the assertion, since distinct monomials in the $\tau_l$ have distinct algebraic exponents and their exponentials are linearly independent over the algebraic numbers.
+\sh{Theorem 4 \quad A positive polynomial density}
+Let $j=30-i$, $z=1-x-y$, and define
+\[
+ P_i=\frac{62!}{2(i!j!)^2 30!}\,
+      \partial_x^i\partial_y^j(x^i y^j z^{30}),\qquad
+ \rho=1+10^{-250}\sum_{i=0}^{30}\tau_{i+1}P_i .
+\]
+The probability $\rho\,d\lambda$ matches area through degree 29, with $\|\rho-1\|_\infty<10^{-50}$. Its absolute minimum at degree 30 is 166, even against signed rules anywhere in the plane. There is a minimizing rule with positive weights and distinct strictly interior nodes.
+\par
+For $a+b\le30$, integration by parts transfers all derivatives to $x^ay^b$ with sign $(-1)^{30}=1$. To check boundary terms, integrate first in $x$. After $j$ derivatives in $y$, factors $x^i$ and $z^{30-j}$ remain, so the first $i$ transfers have no endpoint term. Then integrate in $y$ with factors $y^j$ and $z^{30}$ in the original product. Zero differentiation orders require no boundary condition. The result vanishes unless $a=i,b=j$, in which case the derivative is $i!j!$. The beta integral in Section 1 gives
+\[
+ \int x^a y^b P_i\,d\lambda=\mathbf 1_{(a,b)=(i,j)} .
+\]
+In particular the mass stays one. Expanding $z^{30}$ costs coefficient sum $3^{30}$, and differentiation multiplies by at most $60^{30}$ on each monomial. Thus
+$|\rho-1|\le10^{-250}\cdot31\cdot9\cdot62!\cdot3^{30}60^{30}<10^{-50}$, using $\tau_l<e^2<9$.
+\par
+The top entries are the uniform rational ones plus $10^{-250}\tau_{i+1}$, so Lemma 3 excludes every smaller rule. Each degree-30 Bernstein polynomial in $x,y$ has coefficient sum in absolute value at most $3^{30}3^{30}=9^{30}$. Its integral changes by at most $9^{31}10^{-250}<10^{-60}$. Corollary 1 supplies the upper bound. Even $x^{31}$ cannot be exact for the resulting local solution, since moving the rule changes its value from the center by at most $166\cdot63\cdot10^{-42}$ and changing the density by at most $10^{-50}$ changes the integral by at most that amount.
+\newpage
+\hd{10 \quad Optimality at every degree in a prescribed sequence}
+\sh{Theorem 5 \quad A single measure, predetermined degrees}
+On the triangle prescribe $d_1=30$ and any infinite sequence with $k_{d_{j+1}}\ge m_{d_j}$. Doubling suffices, for example $30,60,120,240,\ldots$. There exists one probability whose moments through 30 are those of Theorem 4, with absolute minimum
+\[
+ k_{d_j}=\left\lceil (d_j+1)(d_j+2)/6\right\rceil
+\]
+at \emph{every} listed degree, even against signed competitors anywhere in the plane. Each minimum is attained with distinct interior nodes, positive weights, surjective differential and exact degree $d_j$. The same measure needs at least $k_d$ nodes for every $d\ge30$. The conclusion beyond 30 concerns an extension of the specified moments, with no assertion that its density is $\rho$.
+\sh{An interior simplex through a fixed target}
+For $a\in\operatorname{relint}B_r$ one can represent $a$ by exactly $m_r$ independent interior evaluation columns with strictly positive coefficients. For $r=0$ this is immediate. Otherwise take a finite spanning positive representation as on page 6. The convex hull contains $a$ in its interior, since no proper supporting hyperplane can contain all positive contributors. This persists for small perturbations, for instance by preserving an enclosed simplex about $a$ using fixed convex combinations for its vertices.
+\par
+For every subset of $m_r-1$ sites require that its columns together with $a$ have nonzero determinant. Each such determinant is a nonzero polynomial in the selected sites, since interior evaluations span the space and thus extend the nonzero vector $a$ to a basis. Their finite product is nonzero. Perturb within the allowed open set to satisfy them all. Carath\'eodory supplies at most $m_r$ columns representing $a$. Fewer, or dependent columns, would put $a$ in the span of some $m_r-1$ columns, a contradiction.
+\sh{Induction}
+Begin with the regular interior vector of Theorem 4. Suppose the prescribed prefix through $r=d_j$ is fixed, with entries in a field generated by finitely many of the $\tau_l$ over $\mathbb Q$. Let $d=d_{j+1}$. Split the simplex weights to $k_d$ labels. Perturb the sites and correct the independent weights as in Section 6. The result matches the fixed prefix and is regular at $d$ by the double-point theorem. Hence an open ball of remaining entries through $d$ is attainable regularly. Choose a rational point in that ball in the free coordinates, then add a sufficiently small positive rational multiple of distinct fresh $\tau_l$ to \emph{every} new entry. Each new layer is algebraically independent over the field of the preceding layers. Lemma 3 proves all the lower bounds, while regularity ensures interiority for the next step.
+\par
+Repeat indefinitely. The nonempty closed sets of probabilities realizing successive prefixes are nested in a compact space, hence intersect. For any one chain the measure is unique, since polynomials contain constants and separate points, hence are uniformly dense by Stone--Weierstrass. Since $k_{d+1}>k_d$ at each listed degree, every minimizing formula there has exact degree $d$. Doubling works because $(2r+1)(2r+2)-3(r+1)(r+2)=(r+1)(r-4)\ge0$ for $r\ge4$.
+\newpage
+\hd{11 \quad Generality and an effective choice}
+\sh{Any dimension and prescribed interior prefix}
+For any $K$ as in Section 4, start at any interior vector through order $r$. Prescribe $d_1>\!r$ with $d_1\ge5$ and $k_{d_1}\ge m_r$, then require $k_{d_{j+1}}\ge m_{d_j}$. The simplex and induction proofs work verbatim, choosing each fresh number transcendental over the countable field generated by the previous real entries. Such numbers are dense, since the algebraic closure of a countable field within $\R$ is countable. This yields optimal formulas at the listed orders and signed lower bounds at every order above $r$. Indeed $m_{d+1}-m_d=\binom{n+d}{n-1}\ge n+1$ for $n\ge2$ and $d\ge5$, so the strict jump in $k_d$ still applies. In particular one may retain the \emph{uniform} moments through 30 and start the optimality conclusion at 60. This does not resolve degree 30 for that prefix.
+\sh{A computable moment sequence for the standard triangle}
+For a computable schedule in Theorem 5 there is a deterministic choice of all the moments, with no claim of efficient computation. Order monomials by total degree, breaking ties by increasing $x$ exponent. At each step with $s$ free entries let $u$ be the vector of the next $s$ unused $\tau_l$. Enumerate
+\[
+ b+u/q,\qquad b\in\mathbb Q^s,\quad q=1,2,\ldots
+\]
+by increasing maximum of absolute reduced numerators, positive denominators and $q$, breaking ties lexicographically on these integer data. Retain the first extension admitting a positive distinct interior $k_d$-site rule with surjective moment differential. This test succeeds eventually by the open ball argument.
+\par
+To justify decidability use effective quantifier elimination for real closed fields. An existential formula over the reals built from rational polynomial equations and inequalities with free parameters can be converted algorithmically into a quantifier-free Boolean combination of polynomial sign tests in those parameters. Here the unknowns are the weights and coordinates. Positivity, strict interiority, pairwise distinctness by squared distances, moment equalities and nonvanishing of at least one maximal minor are finite polynomial conditions. All moment entries are rational affine expressions in a finite prefix of the $\tau_l$. Leave those numbers as free parameters during elimination.
+\par
+An identically zero output polynomial is recognized by its coefficients. Every other polynomial is nonzero at that prefix by algebraic independence. Its sign is found by rational interval refinement. The underlying roots are approximated by bisection on $[1,2]$ and the exponentials by positive Taylor sums with tail bounded by twice the first omitted term once consecutive ratios are at most $1/2$. Rational interval evaluation thus eventually settles each strict sign. This defines a computable sequence of moments and hence one specified probability. No large quantifier elimination run is needed for the existence proof.
+\sh{Limits of this construction}
+The choices depend on the schedule. There is no prescribed simple density for the resulting probability, no assertion about every degree attaining the lower bound and no inference about the uniform moments beyond the prefix. This is a separate theorem from the residual statement, which also supplies atomlessness and full support.
+\newpage
+\hd{12 \quad Computation, verification and attribution}
+\sh{From numerical search to proof}
+We used the published symmetric 169-node data [1] as a starting point. After removing the centroid and fitting 56 cyclic orbits by damped least squares, we deleted one orbit and reintroduced the centroid. A new search with perturbed positions converged. The use of symmetry-adapted bases has precedents such as [3]. Rational refinement and integer verification followed. Twenty exploratory 165-site deletion runs gave no proof in either direction.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Replay & Wall seconds & Peak KiB\\
+\midrule
+Primary, integer FLINT product &11.359&129508\\
+Primary, Python integers alone &58.060&57808\\
+Independent cyclic proof &6.910&33908\\
+Controls and adversarial mutations &15.312&130212\\
+Polynomial density, 15,376 integrals &8.397&6412\\
+\bottomrule
+\end{tabular}
+\end{center}
+Original run on Linux x86-64, Xeon Platinum 8370C at 2.80 GHz, CPython 3.12.16, separate process measurements with \texttt{wait4}, no GPU. The two checkers share center data but use different equations, dimensions, preconditioners and existence arguments. The polynomial check expands derivatives into monomials and integrates exactly. It does not rely on integration by parts.
+\par
+Lean 4.24.0 and Mathlib v4.24.0 cover finite integer tests, a conditional real contraction theorem, arithmetic and an abstract Baire argument. The finite computations use \texttt{native\_decide} with compiler trust. The mathematical modeling, passage from finite data to analytic bounds and the general optimality proofs have not been formalized end to end. See \texttt{README.md} for the boundary and \texttt{Revision/logs/} for axiom reports.
+\sh{Priority and author disclosure}
+A separate AI audit by Claude identified [7], missed in the initial search. We reproduced its interval check. Priority of the other results is unconfirmed. Singularitree is a pseudonym. OpenAI's ChatGPT agent developed the proofs, code and draft. No human peer review is claimed.
+\sh{Selected references}
+\small
+[1] Z. A. Worku, J. E. Hicken and D. W. Zingg, Very high-order symmetric positive-interior quadrature rules on triangles and tetrahedra, arXiv:2409.02027v1, Table 1 and supplementary data.
+\par
+[2] Z. Gimbutas and H. Xiao, \texttt{github.com/zgimbutas/triasymq}, rotational and arbitrary triangle tables, README and Fortran sources, accessed 17 December 2026.
+\par
+[3] S.-A. Papanicolopulos, New fully symmetric and rotationally symmetric cubature rules on the triangle using minimal orthonormal bases, arXiv:1411.5631.
+\par
+[4] M. C. Brambilla and G. Ottaviani, On partial polynomial interpolation, arXiv:0705.4448, Theorem 1.1.
+\par
+[5] P. J. di Dio and M. Kummer, The multidimensional truncated moment problem, Carath\'eodory numbers from Hilbert functions, Math. Ann. 380 (2021), 267--291. See also P. J. di Dio and K. Schm\"udgen, arXiv:1703.01494.
+\par
+[6] A. Baker, \emph{Transcendental Number Theory}, Theorem 2.1, Lindemann--Weierstrass. For quantifier elimination see S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}.
+\par
+[7] J. Kubitz, \emph{Cubature Atlas}, doi:10.5281/zenodo.24037245. Triangle rule \texttt{CA-T2-30-166-PI-MPC}, commits \texttt{575f8d4d} and \texttt{78c7760e}.
+\end{document}

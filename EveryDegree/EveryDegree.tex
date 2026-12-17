@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{HTML}{143355}
+\definecolor{teal}{HTML}{007970}
+\definecolor{rust}{HTML}{BA4824}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Singularitree \quad / \quad Numerical analysis}
+\fancyhead[R]{\small\sffamily\color{teal}Cubature in every degree}
+\fancyfoot[L]{\small\sffamily Research preprint v1.0.0 \quad 17 December 2026}
+\fancyfoot[R]{\small\sffamily \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{\par{\Large\sffamily\bfseries\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\sh}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}}
+\newcommand{\nm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rr}{10^{-45}}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\ts}{\textstyle}
+\linespread{1.075}\raggedbottom
+\pdfinfo{/Author (Singularitree) /Title (One measure with optimal positive cubature in every degree) /Subject (Research preprint v1.0.0, 17 December 2026)}
+\begin{document}
+{\sffamily\bfseries\color{navy}\fontsize{20.74}{25}\selectfont
+One measure with optimal positive cubature\\in every degree\par}
+{\sffamily\large Singularitree}\par
+\textbf{Abstract.} On any compact convex body of dimension at least two we construct an atomless probability of full support whose minimum positive cubature size equals the generic complex symmetric rank in \emph{every} positive degree, simultaneously. The same minima hold even for complex border rank. The proof of this statement needs no computation. With an arbitrary interior moment prefix one gets optimality in every sufficiently large degree. For the triangle a separate certified argument starts immediately after the uniform moments through degree 30. A second choice preserves uniform moments through 29 and has absolute minimum 166 at degree 30, then the sharp formula at every higher degree. Neither extension is uniform area.
+\sh{Theorem A \quad All degrees on one measure}
+Let $K\subset\R^n$ be compact and convex with nonempty interior, $n\ge2$. Put
+\[
+ m_d=\binom{n+d}{n},\qquad k_d=\lceil m_d/(n+1)\rceil .
+\]
+Let $g_d=k_d$ except that $g_2=n+1$ and the four pairs $(n,d)=(4,3),(2,4),(3,4),(4,4)$ give $g_d=8,6,10,15$ respectively. There exists a \emph{single} probability $\mu$ on $K$ with all these properties.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item[$\bullet$] It has no atoms and gives positive mass to every nonempty relatively open set. It can be concentrated on a Borel set of Hausdorff dimension zero.
+\item[$\bullet$] For every $d\ge1$ it integrates all polynomials of total degree at most $d$ by $g_d$ distinct interior nodes with positive weights. The full moment differential is onto. No smaller rule is possible even with arbitrary complex sites and weights, or even in the complex border sense defined on page 2.
+\item[$\bullet$] All its nonconstant monomial moments are jointly algebraically independent over $\mathbb Q$.
+\end{itemize}
+\sh{Theorem B \quad Two extensions on the triangle}
+Write $\lambda$ for normalized area on the standard triangle. Each row describes a different atomless, full-support probability, also carried on a dimension-zero set. The minimum refers to exact formulas, including complex competitors.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fixed uniform moments & First sharp degree & Minimum in every later degree\\
+\midrule
+Through 30 & $31\quad(176)$ & $k_d=\lceil(d+1)(d+2)/6\rceil$\\
+Through 29 & $30\quad(166)$ & $k_d=\lceil(d+1)(d+2)/6\rceil$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Positive distinct interior maximally regular rules attain the minima. The first row also has a 166-site degree-30 rule, with no assertion of its absolute minimality. The second row uses the precise degree-30 perturbation on page 5. Theorem A has no prescribed area moments. Neither theorem gives the minimum for uniform area at degree 30.
+\newpage
+\hd{1 \quad Fixed-degree input and the lower bounds}
+Write $v_d(x)=(x^\alpha)_{|\alpha|\le d}$, constant first, and $M_d(\mu)=\int v_d\,d\mu$. The unrestricted map with $t$ sites is
+\[
+ \Phi_{d,t}(w,x)=\sum_{j=1}^t w_j v_d(x_j).
+\]
+Its derivative has blocks of columns $v_d(x_j), w_j\partial_1v_d(x_j),\ldots,w_j\partial_nv_d(x_j)$. For nonzero weights its rank depends only on the sites. We call a formula regular when this rank is $m_d$. Selecting an invertible minor and freezing the remaining parameters gives, by the inverse function theorem, a local continuous choice of parameters on a neighborhood of its moment vector. Strict positivity, distinctness and interiority persist. This works also after restricting the target to a fixed affine slice, such as mass one.
+\sh{The prior fixed-degree result}
+We use the Alexander--Hirschowitz double-point theorem [1,2] in the following form. For all monomials through degree $d\ge1$ in characteristic zero the least count for which sites in general position give value and first-derivative rank $m_d$ is $g_d$ on page 1. Homogenizing into $n+1$ variables identifies the affine conditions with projective double points in the standard chart. The degree-two case and all exceptional cases are included in [2, Theorem 53]. A nonzero real polynomial minor is nonzero on a dense open subset of any real open configuration space. Thus sites with full rank can be obtained by arbitrarily small perturbations in the interior, avoiding coincidences. Extra sites preserve full rank. The $g_d$ are nondecreasing by forgetting the last layer, and $g_{d+1}-g_d\ge2$ eventually because $m_{d+1}-m_d=\binom{n+d}{n-1}\to\infty$.
+\sh{The lower bound and the simultaneous upper bound}
+The lower bound below applies to any measure with algebraically independent nonconstant moments. The central task is to attain the upper bounds with one measure in every degree at once. Openness at each degree alone cannot give this conclusion. Sections 3--4 construct compatible approximants.
+For $t<g_d$ the $m_d$ coordinate polynomials of $\Phi_{d,t}$ are algebraically dependent over $\mathbb Q$. Otherwise partial derivations in these coordinates would extend to the rational function field in the parameters, giving a right inverse of the Jacobian by the chain rule, contradicting the rank bound. The derivation argument is detailed on page 3. Since scaling all weights scales the output, each homogeneous part of a vanishing relation also vanishes. A nonzero homogeneous part remains a nonzero polynomial after setting the constant moment to one, by homogeneity. Joint independence of the nonconstant moments therefore rules out this $t$.
+\par
+For clarity, associate to a vector $s$ the degree-$d$ form
+\[
+ \sum_{|\alpha|\le d}\frac{d!\,s_\alpha}{(d-|\alpha|)!\,\alpha!}
+ X_0^{d-|\alpha|}X^\alpha .
+\]
+The moment map gives sums of $t$ weighted powers of $X_0+x\cdot X$. Over $\mathbb C$ weights can be absorbed into the powers. Powers with zero $X_0$ coefficient are limits of these. Thus the same polynomial relation in the rescaled coefficients vanishes on the whole complex Zariski closure of sums of $t$ powers. The least such $t$ whose closure contains the form is its complex border rank. This proves the claimed lower bound, including degenerations. The positive formula supplies the reverse bound.
+\newpage
+\hd{2 \quad Lower bounds after fixing a prefix}
+\sh{A highest-degree obstruction}
+Fix arbitrary moments below degree $d$ and let $F$ be the field they generate over $\mathbb Q$. If the moments in degree exactly $d$ are algebraically independent over $F$, then any exact complex formula needs at least $k_d$ sites.
+\par
+Suppose $t<k_d$. The $(n+1)t<m_d$ linear value and first-partial conditions at its sites admit a nonzero polynomial vanishing there with zero gradient. Multiply by a monomial if necessary to get degree exactly $d$. Write this polynomial as $p=\sum c_\alpha X^\alpha$ and fix a degree-$d$ index $\beta$ with $c_\beta\ne0$.
+\par
+All the top entries belong to the extension of $F$ generated by the sites and weights. If they are independent, extend them to a transcendence basis by successively adding independent generators. The remaining extension is finite algebraic. Differentiate in $s_\beta$, fixing $F$ and the other basis elements, by the ordinary polynomial and quotient rules. To extend this derivation across an algebraic generator $u$ with minimal polynomial $P$, set $Du=-(DP)(u)/P'(u)$, where $DP$ acts only on coefficients. The denominator is nonzero by separability in characteristic zero. The product rule now kills the defining relation and its multiples upon evaluation at $u$, hence descends to the simple extension. Iterate. The identical argument over $\mathbb Q$ justifies the rational-function calculation on page 2.
+\par
+Differentiate each equation $s_\alpha=\sum_j w_j x_j^\alpha$ first. Only afterwards form a linear combination using the $c_\alpha$ as complex scalars. This gives
+\[
+ 0\ne c_\beta=\sum_j (Dw_j)p(x_j)+\sum_j w_j\nabla p(x_j)\cdot Dx_j=0.
+\]
+No derivative of $c_\alpha$ is taken. This is a contradiction even with repeated sites or zero weights. This argument concerns actual representations. We make no border-rank claim for fixed prefixes.
+\sh{The general extension principle}
+Fix $r\ge0$ and a vector $a$ in the relative interior of the moment body $B_r=\operatorname{conv}v_r(K)$. There is a single atomless full-support probability matching $a$ with optimal positive interior formulas of size $k_d$ for \emph{every} $d\ge D$, where one may take any $D>r$ with $D\ge5$ and $k_D\ge m_r$. All moments above $r$ may be made jointly independent over $\mathbb Q(a)$, giving the lower bound even at intervening orders. Concentration on a set of dimension zero remains possible.
+\par
+The moment body is compact by finite-dimensional Carath\'eodory, has affine dimension $m_r-1$ since $K$ has interior, and contains all integrated vectors by separation. The slice of probabilities with $M_r=a$ is compact metrizable in the weak topology, by weak compactness of probabilities on a compact metric space and continuity of polynomial integrals. These are the ambient spaces in the next construction.
+\newpage
+\hd{3 \quad Simultaneous construction}
+\sh{Starting and advancing one degree}
+There is a positive representation of $a$ by $m_r$ independent interior evaluation columns. For $r=0$ use one site. Otherwise take a small simplex about $a$ in $B_r$, represent its vertices by finite combinations and move all sites slightly into the interior. Strict containment persists. For each subset of $m_r-1$ sites the determinant of their columns together with $a$ is a nonzero polynomial in the selected coordinates, since the interior evaluations span and can extend $a$ to a basis. Perturb so all these finitely many determinants are nonzero while preserving containment. Carath\'eodory gives at most $m_r$ sites. Fewer or dependent columns would contradict the determinants, so exactly $m_r$ independent sites have positive weights.
+\par
+Split weights to reach $k_D$ labels. Perturb sites to regularity at $D$ and solve for the $m_r$ chosen weights to maintain $a$. By continuity the changes can be arbitrarily small. For the next degree, split to its new count, retaining one independent set of labels, and repeat. Positivity persists even if some split pieces are tiny, by taking perturbations sufficiently small after splitting. Each step is possible in any weak neighborhood of the previous atomic probability. For Theorem A use $r=0$, start at degree one with a single site, and use $g_d$ instead throughout. If counts agree, perturb without splitting.
+\sh{Ensuring all orders survive}
+At each stage retain an open neighborhood on which the current regular formula exists, by page 2. Require the next neighborhood to have closure inside the previous one. Also enumerate all nonzero polynomials over the countable field $\mathbb Q(a)$ in finitely many free moment entries. At degree $d$, take the first $d$ polynomials of the enumeration and require nonvanishing whenever their variables are available. Each test eventually applies. Regularity gives an open ball of attainable free coordinates with a continuous local lift. Avoid the finitely many zero sets by an arbitrarily small change in that ball, retaining independent columns. Nonvanishing is open.
+\par
+For the additional measure properties, begin counting stages $j=0,1,\ldots$ once each step adds at least two sites. Write $E=\sum w_i^2$ and $p=\max w_i\ge E$. Initially $E\le1$. Split a largest weight in half, decreasing $E$ by $p^2/2$. Add a tiny positive site in the next nonempty member of a countable open basis of $K$ and split further if needed. A point of the interior exists there. Choose the tiny weight by splitting off mass before moving it. Then correct weights, perturb sites and avoid the polynomial zeros as above. The initial independent columns survive, so total changes can preserve $E_{\rm new}<E-p^2/4$. Thus $E_j\le4/(4+j)$ by induction, since $x-x^2/4$ increases on $[0,1]$ and $4/(4+j)-4/(4+j)^2\le4/(5+j)$.
+\par
+Enforce positive mass on the chosen open set and maximum atom below $3/\sqrt{4+j}$ at stage $j$. These are open by the weak open-set inequality and compactness of atom locations. Indeed an atom of mass at least $c$ persists along a weak limit after taking convergent locations and using the closed-set inequality on successively smaller closed balls.
+\newpage
+\hd{4 \quad Passing to one measure and fixing area moments}
+At stage $j\ge1$ cover the finite support by finitely many open balls with diameters below $2^{-j}$ and sum of diameters to the power $1/j$ below $2^{-j}$. Require mass greater than $1-2^{-j}$ on their union $G_j$, again an open condition. The neighborhoods can always be shrunk to meet every current requirement while containing the current measure, by metrizability. Their nested nonempty compact closures have a common point, which lies in every open neighborhood by the one-step inclusion. It is atomless and has full support. The Borel set $\bigcap_N\bigcup_{j\ge N} G_j$ has measure one since each tail union has measure one. For each exponent $s>0$ the balls in a sufficiently late tail have total $s$-cost at most $\sum_{j\ge N}2^{-j}$, tending to zero. This proves dimension zero. The open conditions give every required upper bound, and pages 2--3 give the lower bounds. This completes Theorem A and the general extension principle.
+\sh{The special start needed for Theorem B}
+The general principle alone works with the prescribed uniform prefix through 30 starting at 54, because $m_{30}=496$, $k_{53}=495$ and $k_{54}=514$. We will fill every intervening degree. We need the following two possible degree-30 vectors on $T=\{x,y\ge0,\ x+y\le1\}$.
+\[
+ a=M_{30}(\lambda)\quad\text{or}\quad
+ a_{ij}= \frac{2 i!j!}{(i+j+2)!}
+ +\mathbf{1}_{i+j=30}\,10^{-250}\exp(2^{1/2^{i+1}}),\qquad i+j\le30 .
+\]
+Here $\lambda$ has density two in ordinary coordinates. The first term follows by two elementary beta integrals. In the second vector the 31 new top entries are algebraically independent over the rationals. For a finite prefix of length $h$ the exponents are distinct powers of $2^{1/2^h}$ with powers strictly below $2^h$. This number has degree $2^h$ by Eisenstein at two for $X^{2^h}-2$. The exponents are thus rationally linearly independent. Lindemann--Weierstrass [3] implies algebraic independence of their exponentials, since different monomials yield different algebraic exponents. Rational shifts and nonzero rational scaling preserve this conclusion. Page 3 gives the second vector's absolute lower bound of 166.
+\par
+For either vector, page 6 supplies a regular positive 166-site representation whose degree-30 evaluation columns are independent. In particular the vector is interior in the mass-one hyperplane. This also follows from the open mapping argument, without assuming existence of a smooth density. For each such 166-site configuration we will show that appending $k_d-166$ general sites gives full degree-$d$ jet rank for $31\le d\le53$. Here a jet is the value and two first partial derivatives at a site. Pages 7--8 prove this assertion, then page 9 applies it to the construction.
+\newpage
+\hd{5 \quad Certifying the starting configuration}
+For reproducibility we summarize the needed part of the enclosed earlier certificate [4]. The centers file stores integer triples $(X,Y,W)$ divided by $D=3\cdot10^{84}$ for the 166 sites and weights. Fix the centroid's two position coordinates. The remaining 496 parameters give a square system for the Bernstein basis
+\[
+ B^{d}_{ijk}=\frac{d!}{i!j!k!}x^iy^j(1-x-y)^k,\qquad i+j+k=d,\quad d=30.
+\]
+It spans by homogenization and has the correct dimension. Normalized area integrates each entry to $1/496$ by the beta integral. In the perturbed case each entry changes by at most $9^{31}10^{-250}$, since expanding the coefficients costs at most $3^{30}3^{30}$ in absolute sum and each exponential is below nine.
+\par
+Write $F$ for the 496 formula values minus the prescribed entries, $J$ for the derivative, and $c$ for the center. All norms are maximum norms or induced row sums. With $S=10^{40}$, $K_0=\lfloor S J(c)\rfloor/S$ and $A$ the enclosed integer multiplier divided by $S$, the exact replay of [4] gives
+\[
+ \nm{F(c)}<10^{-66}+9^{31}10^{-250},\qquad \nm A<10^{16},\qquad
+ \nm{I-AK_0}<10^{-10}.
+\]
+The Jacobian floor error is at most $496/S$. Explicitly put $Z=D-X-Y$, $V=X^iY^jZ^k$, $C=30!/(i!j!k!)$. Each contribution is $CWV/D^{31}$ with derivatives given by
+\[
+ \frac{C}{D^{30}}\big(W(iV/X-kV/Z),\ W(jV/Y-kV/Z),\ V\big).
+\]
+Use zero for a zero exponent term. The pinning removes only the first two columns. Thus the archived check directly tests the residual and matrix inequalities with integer arithmetic.
+\par
+On the radius-$10^{-45}$ box, weights and barycentric coordinates are positive and below one, with distinct sites. At the center their minima exceed $2\cdot10^{-4}$ and pairwise barycentric maximum-norm separation exceeds $10^{-2}$. Movements are bounded by twice the radius per coordinate. A term has 31 affine factors, each directional derivative bounded by two on unit directions. The second derivative norm is bounded by $166\cdot3^{30}\cdot31\cdot30\cdot4<10^{22}$. Hence
+\[
+ \nm{I-AJ(u)}\le10^{-10}+10^{16}(496/S+10^{22}10^{-45})<1/4 .
+\]
+The map $u\mapsto u-AF(u)$ has center displacement below a quarter radius and is a contraction by integration along segments. It maps the complete closed box into itself. Banach gives a fixed point. The displayed norm bound forces $AJ(u)$ invertible by the kernel test, so both square factors are invertible. Thus the point is an exact root. The full Jacobian has rank 496 and all 166 weight columns are independent because they occur in this invertible minor.
+\newpage
+\hd{6 \quad A degree-31 interpolation certificate}
+Append the following ten sites, with both coordinates divided by 100, to either starting configuration.
+\[
+ (11,14),(7,79),(32,44),(40,5),(21,33),
+ (54,22),(11,49),(39,29),(73,8),(23,63).
+\]
+Let $H$ have rows value, $x$ derivative, $y$ derivative for each site, and columns $B^{31}_{ijk}$ ordered by increasing $i$, then increasing $j$. It is $528$ by $528$. At the rational centers form $L=\lfloor S'H(c)\rfloor$ with $S'=10^{44}$. The formula on page 6 applies with degree 31 and no weight, giving the value with denominator $D^{31}$ and derivatives with denominator $D^{30}$. The integer matrix $B$ in \texttt{inverse31.json} satisfies
+\[
+ \nm{B}<10^{70},\qquad 4\nm{(S')^2I-BL}<(S')^2 .
+\]
+Both \texttt{first.py} and Lean (\texttt{Rank31.finite}) check the bounds. The proposal of $B$ is immaterial.
+\par
+Each Bernstein polynomial has values between zero and one on the simplex by the multinomial identity. Its $x$ partial is $31(B^{30}_{i-1,j,k}-B^{30}_{i,j,k-1})$, using zero for negative indices. The $y$ formula is analogous. Consequently every first partial is bounded by 62 and every second partial by $4\cdot31\cdot30$. For moves of size $10^{-45}$ in each of two coordinates every matrix entry changes by less than $8000\cdot10^{-45}$. Therefore
+\[
+ \nm{I-(B/S')H}\le1/4+10^{26}\cdot528(10^{-44}+8000\cdot10^{-45})<1/2 .
+\]
+Thus $H$ is invertible throughout the required boxes. In particular the 498 old jet rows are independent through degree 31. The determinant with variable extra sites is a nonzero polynomial. Its nonvanishing is open and dense even if the added sites must be interior.
+\sh{An independent test}
+A second implementation uses a different set of ten sites listed in \texttt{second.py}, monomials in $2x-1,2y-1$ and their derivatives in those transformed coordinates. This is an invertible basis and coordinate change. Arb real balls enclose all old coordinates with radius at least $10^{-45}$ before rescaling. At 384-bit precision a midpoint inverse $C$ gives an outward-rounded interval row-sum bound $\|I-CH_{\rm alt}\|_\infty<1/2$ over all boxes. Thus a second set of sites independently witnesses the required full rank. Neither implementation assumes the old positions are exact decimal numbers.
+\sh{What the certificate does not assert}
+The appended sites witness interpolation. Their weights are selected by a later perturbation argument. The 176-site list by itself is not claimed to integrate uniform area through degree 31.
+\newpage
+\hd{7 \quad Extending the interpolation test through 53}
+For each $32\le d\le53$ let $W_d$ be the space of polynomials through $d$ whose jets vanish at the old 166 sites. Its dimension is $m_d-498$ by page 7. We must find $k_d-166$ sites giving an injective jet map on $W_d$.
+\sh{Reduction to a monomial space}
+The top parts of $W_{31}$ form a 30-dimensional space of binary forms of degree 31. Indeed $W_{30}=0$ by regularity on page 6. For every monomial of degree 32 through $d$, subtract a polynomial through 31 matching its old jets, possible by the 498-row rank. The resulting polynomials together with a basis of $W_{31}$ are a basis of $W_d$. Substitute $(ux,uy)$ and divide each basis element by $u$ raised to its degree. As $u\to\infty$ the basis tends coefficientwise to the top parts.
+\par
+For the 30 binary forms dehomogenize at $(1,t)$. There is a real $t_0$ where derivatives of orders 0 through 29 have invertible evaluation matrix. Indeed row-reduce to polynomials of distinct degrees $e_i$. The highest possible coefficient of their Wronskian is the product of leading coefficients times the determinant of falling factorials $(e_i)_j$, $0\le j<30$, a nonzero Vandermonde because these are monic polynomials of consecutive degrees. Thus the Wronskian is nonzero somewhere. Substitute $y\mapsto y+t_0x$, and change the basis so its first 30 coefficients in $y$ are the unit vectors. Substitute $y\mapsto vy$ and divide the form with first $y$-power $j$ by $v^j$. As $v\to0$ the binary forms tend to $x^{31-j}y^j$ for $0\le j<30$. The higher homogeneous layers remain full spaces and may retain monomial bases.
+\par
+It therefore suffices to test the monomial set
+\[
+ \mathcal D_d=\{(i,j)\ge0:32\le i+j\le d\}
+ \ \cup\ \{(i,31-i):2\le i\le31\}.
+\]
+Indeed a nonzero maximal jet minor persists under sufficiently small perturbations of the basis. Reverse the two limits successively. Every finite invertible variable substitution preserves existence of witnessing sites by the chain rule, and basis changes preserve rank. A witness anywhere gives a nonzero polynomial minor, hence witnesses in the interior as well.
+\sh{A finite determinant argument}
+Use rows of value, $x\partial_x$ and $y\partial_y$ at a site $(t^{100},t)$ with its own indeterminate $t$. A three-column determinant equals $t$ to the sum of the three costs $100i+j$ times the oriented doubled area of the exponent triangle, up to sign. Costs strictly order these exponents lexicographically. Choose the first two cells and the first subsequent cell off their line. This uniquely minimizes the cost among noncollinear triples. Indeed every such triple has first and second costs at least the two smallest and third cost at least the first off-line cost. Equality forces all three cells.
+\newpage
+\hd{8 \quad Verifying the finite range and finishing Theorem B}
+Delete the chosen triple and repeat. Use one value row for a final singleton. Expanding the determinant in the first site's rows shows that the lowest nonzero candidate power has coefficient equal to a nonzero scalar times the remaining determinant. Induction proves nonvanishing with independent site variables. At nonzero coordinates the scaled derivative rows are equivalent to ordinary ones.
+\par
+The exact finite calculation checks every integer $d$ from 32 to 53. The following pseudocode is sufficient to independently repeat it. The list is ordered lexicographically by $(i,j)$, starting with the smallest.
+\begin{flushleft}\small\ttfamily
+L = sorted list of the cells on page 8\par
+steps = 0\par
+while length(L) > 1\par
+\quad a,b = first two entries of L\par
+\quad c = first entry with det(b-a,c-a) nonzero, fail if absent\par
+\quad delete a,b,c from L and increment steps\par
+check steps + length(L) = ceiling((d+1)(d+2)/6) - 166
+\end{flushleft}
+There were 21 triples at $d=32$ and 329 at $d=53$. The implementations \texttt{peel.py} and \texttt{Triples.lean} check all 22 cases. Separately \texttt{tail.py} gives full column rank at every degree over the prime field of order 65537, with sites $(3^{h^2+3h+1},5^{h^3+7h+13})$ for $1\le h\le k_d-166$. A nonzero minor modulo the prime lifts to a nonzero integer minor. This independent route uses no triple deletion.
+\sh{Preserving the prescribed moments}
+Choose $k_{54}-166$ new interior sites at once. For each degree 31 through 53 require the first $k_d-166$ to give the proved full jet rank together with the old sites. Require also that the degree-30 value columns of the full list span $\R^{496}$. This is possible since the old 166 value columns are independent and the interior evaluations span. All conditions, including distinctness, hold simultaneously by nonvanishing of a finite product of nonzero polynomial minors. They persist throughout an open neighborhood of this list.
+\par
+Append the sites in successive batches, one degree at a time, giving the new sites sufficiently small positive weights. Restore the exact degree-30 target by moving the 496 original free parameters, using the local inverse on page 6 with the added weighted contributions subtracted. These corrections can be arbitrarily small. At each step preserve every earlier open regular-representation event and stay in the chosen configuration neighborhood. The current rule is regular through its new degree by the jet ranks and positivity. This preserves \emph{existence} of earlier formulas, without requiring the same nodes.
+\par
+At 54 the spanning value columns allow an arbitrarily small generic perturbation and correction of 496 weights to obtain regularity by [2]. Keep all previous open events. Apply page 4 onward with $r=30$, starting here, requiring independence of all entries above 30 over the field of the chosen prefix. The neighborhoods can be restricted to the earlier open events. Page 3 gives all lower bounds from 31 on, and page 5 supplies the second case at 30. This proves Theorem B.
+\newpage
+\hd{9 \quad Evidence, scope and priority}
+\sh{Where a counterexample could matter}
+Theorem A is existential. The probability is highly singular even though its support is all of $K$. It does not give a new Gaussian rule for classical smooth weights. In Theorem B every minimizing rule at a claimed degree $d$ fails at $d+1$ since $k_{d+1}>k_d$. This follows from $(m_{d+1}-m_d)=d+2$ on the triangle. Thus the result gives successive exact degrees, with no assertion of nested nodes. The first measure of Theorem B has a 166-site degree-30 formula, which must also fail at 31.
+\par
+For uniform area itself, a formula with fewer than $m_{15}=136$ nodes would annihilate some nonzero polynomial through degree 15. The area integral of its squared modulus is positive, contradicting exactness for real sites. Thus the certified positive area bounds remain $136\le N_{30}(\lambda)\le166$. Uniform moments are rational, so the independence argument cannot close this gap. A universal 166 lower bound cannot be inferred by taking limits of the perturbed targets.
+\sh{Recorded verification}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Computation & Wall seconds & Peak KiB\\
+\midrule
+Integer degree-31 test &17.033&144212\\
+Independent interval calculation &21.617&434348\\
+Combinatorial determinant checks &0.629&8832\\
+Independent prime-field ranks &5.124&72824\\
+Seven deliberate faults &14.781&148412\\
+Lean degree-31 arithmetic &187.918&651188\\
+Lean triple checks &0.825&587128\\
+Lean topological selection and energy &6.076&1710204\\
+\bottomrule
+\end{tabular}
+\end{center}
+Original run on Linux x86-64, Intel Xeon Platinum 8370C at 2.80 GHz. Lean 4.24.0 with Mathlib v4.24.0 checks specific finite tests and the abstract nested selection argument. Its large Boolean tests trust the compiler. Connecting those tests to interpolation and proving all geometric and measure-theoretic hypotheses remains written mathematics. There is no end-to-end formal verification.
+\sh{Prior work and disclosure}
+\small
+[1] M. C. Brambilla and G. Ottaviani, \emph{On partial polynomial interpolation}, arXiv:0705.4448.\\
+{}[2] P. J. di Dio and K. Schm\"udgen, \emph{The multidimensional truncated moment problem, Carath\'eodory numbers}, arXiv:1703.01494, Proposition 52 and Theorem 53.\\
+{}[3] A. Baker, \emph{Transcendental Number Theory}, Theorem 2.1.\\
+{}[4] Singularitree, \emph{Certified triangle cubature and optimal rules for measures with fixed moments}, companion preprint and exact certificates, v1.0.0.
+\par
+[5] J. Kubitz, \emph{Cubature Atlas}, doi:10.5281/zenodo.24037245, \texttt{78c7760e}.
+\par
+The fixed-degree formula [2] and the 166-site count [5] are prior work. We use a different certified configuration [4]. Priority for simultaneous attainment remains uncertain. Singularitree is a pseudonym. ChatGPT developed the proofs, code and draft. A separate Claude audit identified [5]. No human peer review is claimed.
+\end{document}

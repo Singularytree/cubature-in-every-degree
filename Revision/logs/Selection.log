@@ -1,0 +1,6 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ lean lean/Selection.lean
+'AllOrders.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrders.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 wall_s=2.780 user_s=2.539 sys_s=0.504 peak_rss_KiB=1701656

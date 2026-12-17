@@ -1,0 +1,38 @@
+{
+ "tool": "tools/verify_rigorous.py",
+ "rules": [
+  {
+   "id": "CA-T2-30-166-PI-MPC",
+   "file": "78c776-rule.json",
+   "domain": "triangle",
+   "degree": 30,
+   "points": 166,
+   "quality": "PI",
+   "status": "proven",
+   "sha": "3946a570d5e09ed2",
+   "stored": {
+    "res_bound": 9.841169288445267e-15,
+    "res_ok": true,
+    "margin_exact": 0.00061820850281982,
+    "minw_exact": 0.00011159694628686186,
+    "quality_exact": "PI"
+   },
+   "exist": {
+    "proved": true,
+    "r": 1.3015473182650528e-12,
+    "kratio": 0.6668050026980333,
+    "mode": "sym3",
+    "equations": 222,
+    "unknowns": 222,
+    "dist": 1.3743780215110937e-12,
+    "pos": true,
+    "inside": true,
+    "outside": false,
+    "quality_proved": "PI"
+   },
+   "seconds": 8.95,
+   "ok_stored": true,
+   "ok_exist": true
+  }
+ ]
+}

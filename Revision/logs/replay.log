@@ -1,0 +1,127 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.16
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+$ python -B verify.py --extra
+PASS combined SHA-256 67 files and identical centers
+Running Revision compare_atlas.py
+575f8d minimum barycentric coordinate 0 boundary indices [15]
+78c776 minimum barycentric coordinate 30910425140991/50000000000000000 boundary indices []
+eb19af minimum barycentric coordinate 30910425140991/50000000000000000 boundary indices []
+early mass 500000000000001/1000000000000000
+max normalized moment residual ceiling in units of 10^-21 2482215
+1-based witness index 1 minimum distance over sites and all six images 56712733405793/1500000000000000
+floor and ceiling in units of 10^-8 3780848 3780849
+C3 mass 49999999999999910403/100000000000000000000
+max normalized moment residual ceiling in units of 10^-21 311924
+1-based witness index 14 minimum distance over sites and all six images 25798858613585932870198945797947308149812311762293380065744011078438866305018288643/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+floor and ceiling in units of 10^-8 2579885 2579886
+PASS exact normalized residual checks and distinct stored node configurations.
+Running NodeBounds verify.py
+PASS SHA-256: 22 files
+center lower floors x,y,z (combined), w, separation in 1e-10 units: 9907334 2302048 177753087
+residual ceiling in 1e-66 units: 1 inverse ceiling: 1231631218264
+integer defect numerator with denominator 1e80: 1452000674185776179105933947893916716737403417483604483316759
+PASS shift and derivative bounds for radius 10^-45
+PASS shift and derivative bounds for radius 10^-42
+PASS density and moment-neighborhood bounds
+x^31 error floor in 1e-30 units: 67321156067
+PASS 166 positive distinct interior nodes; fixed coordinates [0, 1]
+residual ceiling in 1e-74 units: 1
+row norm ceiling: 1725212648582729987844500 defect numerator over 1e124: 19092703996514733366222288048889961784096180811622461537509369430
+relative face error ceiling in billionths: 1726
+PASS 332 strict face signs in cyclic invariant basis
+PASS positive degree-two rule with failure at degree three
+PASS 136-dimensional Gram matrix mod 1009
+PASS 10 Robinson points and cubic interpolation
+REJECT missing point format
+REJECT missing point format
+REJECT centroid moved centroid
+REJECT centroid moved centroid
+REJECT zero weight bad geometry
+REJECT zero weight positivity
+REJECT duplicate orbit bad geometry
+REJECT duplicate orbit merger
+REJECT broken orbit rotation
+REJECT broken orbit rotations
+center lower floors x,y,z (combined), w, separation in 1e-10 units: 9907334 2302048 177753087
+REJECT wrong pins free coordinates
+center lower floors x,y,z (combined), w, separation in 1e-10 units: 9907334 2302048 177753087
+REJECT missing matrix row matrix
+center lower floors x,y,z (combined), w, separation in 1e-10 units: 9907334 2302048 177753087
+residual ceiling in 1e-66 units: 1 inverse ceiling: 1231631218264
+integer defect numerator with denominator 1e80: 200000000000000000000003352913199598817226858348636880408042990611172189955000161
+REJECT swapped inverse rows inverse defect
+residual ceiling in 1e-74 units: 1
+REJECT altered normalization face sign
+REJECT negative preconditioner face sign
+REJECT missing column matrix
+REJECT wider radius only derivative
+PASS 496 ordinary center residuals below 10^-70 and 17 fault injections
+PASS integer centers and decimal export
+PASS 15376 polynomial moments, coefficient bounds and Taylor constants
+PASS all Python checks. Lean replay is separate.
+Running EveryDegree first.py
+numerator of inverse norm 110753689720651891637954953860199654454756791497294943799
+defect numerator 258577502609128020161895424665310411648201052532
+PASS degree 31 including perturbations of 10^-45
+Running EveryDegree peel.py
+degree 32 triples and singletons (21, 0)
+degree 33 triples and singletons (32, 1)
+degree 34 triples and singletons (44, 0)
+degree 35 triples and singletons (56, 0)
+degree 36 triples and singletons (68, 1)
+degree 37 triples and singletons (81, 0)
+degree 38 triples and singletons (94, 0)
+degree 39 triples and singletons (107, 1)
+degree 40 triples and singletons (121, 0)
+degree 41 triples and singletons (135, 0)
+degree 42 triples and singletons (149, 1)
+degree 43 triples and singletons (164, 0)
+degree 44 triples and singletons (179, 0)
+degree 45 triples and singletons (194, 1)
+degree 46 triples and singletons (210, 0)
+degree 47 triples and singletons (226, 0)
+degree 48 triples and singletons (242, 1)
+degree 49 triples and singletons (259, 0)
+degree 50 triples and singletons (276, 0)
+degree 51 triples and singletons (293, 1)
+degree 52 triples and singletons (311, 0)
+degree 53 triples and singletons (329, 0)
+Running EveryDegree controls.py
+REJECT short inverse dimensions
+REJECT wrong type dimensions
+numerator of inverse norm 100000000000000000000000000000003095840515306437335291927408744364289019024604253
+REJECT scale inverse size
+numerator of inverse norm 110753689720651891637954953860199654454756791497294943799
+defect numerator 74764006282585615302017171176779899040484874763691140076374081980989174689850814312791580679394852
+REJECT dependent derivative row defect
+REJECT truncated triple list wrong remainder
+REJECT ambiguous order tie
+REJECT collinear collinear
+PASS seven negative controls and fixed lexicographic direction
+Running EveryDegree second.py
+PASS independently chosen ten sites, centered monomials, interval defect bound [1.033074290029632821778777342429032351051869363422533409120689896733661923458463228193524019911258532340141460030344e-19 +/- 3.88e-134]
+Running EveryDegree tail.py
+degree 32 nodes 187 rows 63 columns 63 rank 63
+degree 33 nodes 199 rows 99 columns 97 rank 97
+degree 34 nodes 210 rows 132 columns 132 rank 132
+degree 35 nodes 222 rows 168 columns 168 rank 168
+degree 36 nodes 235 rows 207 columns 205 rank 205
+degree 37 nodes 247 rows 243 columns 243 rank 243
+degree 38 nodes 260 rows 282 columns 282 rank 282
+degree 39 nodes 274 rows 324 columns 322 rank 322
+degree 40 nodes 287 rows 363 columns 363 rank 363
+degree 41 nodes 301 rows 405 columns 405 rank 405
+degree 42 nodes 316 rows 450 columns 448 rank 448
+degree 43 nodes 330 rows 492 columns 492 rank 492
+degree 44 nodes 345 rows 537 columns 537 rank 537
+degree 45 nodes 361 rows 585 columns 583 rank 583
+degree 46 nodes 376 rows 630 columns 630 rank 630
+degree 47 nodes 392 rows 678 columns 678 rank 678
+degree 48 nodes 409 rows 729 columns 727 rank 727
+degree 49 nodes 425 rows 777 columns 777 rank 777
+degree 50 nodes 442 rows 828 columns 828 rank 828
+degree 51 nodes 460 rows 882 columns 880 rank 880
+degree 52 nodes 477 rows 933 columns 933 rank 933
+degree 53 nodes 495 rows 987 columns 987 rank 987
+PASS finite tests. Written proofs, Lean and priority require separate review.
+exit=0 wall_s=103.751 user_s=99.509 sys_s=3.876 peak_rss_KiB=434408
